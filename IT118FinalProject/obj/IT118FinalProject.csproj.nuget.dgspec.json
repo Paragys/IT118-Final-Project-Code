@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Dev\\Personal\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj": {}
+    "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj": {}
   },
   "projects": {
-    "c:\\Dev\\Personal\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj": {
+    "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Dev\\Personal\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
+        "projectUniqueName": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
         "projectName": "IT118FinalProject",
-        "projectPath": "c:\\Dev\\Personal\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
+        "projectPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
         "packagesPath": "C:\\Users\\Brenden\\.nuget\\packages\\",
-        "outputPath": "c:\\Dev\\Personal\\IT118-Final-Project-Code\\IT118FinalProject\\obj\\",
+        "outputPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Brenden\\AppData\\Roaming\\NuGet\\NuGet.Config"

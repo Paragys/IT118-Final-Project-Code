@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Dev\\Personal\\it118-final-project-code\\IT118FinalProject\\IT118FinalProject.csproj",
+      "projectUniqueName": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
       "projectName": "IT118FinalProject",
-      "projectPath": "C:\\Dev\\Personal\\it118-final-project-code\\IT118FinalProject\\IT118FinalProject.csproj",
+      "projectPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
       "packagesPath": "C:\\Users\\Brenden\\.nuget\\packages\\",
-      "outputPath": "C:\\Dev\\Personal\\it118-final-project-code\\IT118FinalProject\\obj\\",
+      "outputPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Brenden\\AppData\\Roaming\\NuGet\\NuGet.Config"
