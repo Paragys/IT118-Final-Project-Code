@@ -1,0 +1,15 @@
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\bin\Debug\net8.0\IT118Project.exe
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\bin\Debug\net8.0\IT118Project.deps.json
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\bin\Debug\net8.0\IT118Project.runtimeconfig.json
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\bin\Debug\net8.0\IT118Project.dll
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\bin\Debug\net8.0\IT118Project.pdb
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.GeneratedMSBuildEditorConfig.editorconfig
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.AssemblyInfoInputs.cache
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.AssemblyInfo.cs
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.csproj.CoreCompileInputs.cache
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.sourcelink.json
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.dll
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\refint\IT118Project.dll
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.pdb
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\IT118Project.genruntimeconfig.cache
+C:\Dev\IT118-Final-Project-Code\IT118CodeStarters\obj\Debug\net8.0\ref\IT118Project.dll
