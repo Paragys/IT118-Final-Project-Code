@@ -10,11 +10,11 @@
         "projectUniqueName": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
         "projectName": "IT118FinalProject",
         "projectPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
-        "packagesPath": "C:\\Users\\brend\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\Brenden\\.nuget\\packages\\",
         "outputPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\brend\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Brenden\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
