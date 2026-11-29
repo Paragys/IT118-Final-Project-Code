@@ -1,38 +1,70 @@
+
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace IT118Project
 {
+    internal class Book
+    {
+        public string Title { get; private set; }
+        public string Author { get; private set; }
+        public string Genre { get; private set; }
+        public string ISBN { get; private set; }
+        public string Format { get; private set; }
+        public int Pagecount { get; private set; }
+        public bool IsCheckedOut { get; private set; }
+
+        public Book(string title, string author, string genre, string isbn, string format, int pagecount, bool isCheckedOut)
+        {
+            Title = title;
+            Author = author;
+            Genre = genre;
+            ISBN = isbn;
+            Format = format;
+            Pagecount = pagecount;
+            IsCheckedOut = isCheckedOut;
+        }
+
+        public override string ToString()
+        {
+            return Title + " by " + Author + " (" + Genre + ")" + " ISBN: " + ISBN + " Format: "
+                + Format + " Page Count: " + Pagecount + " Checked Out: " + IsCheckedOut;
+        }
+    }
+
     // EXAMPLE of a manager class that owns a collection (Chapter 6) and has
     // methods that loop and search (Chapters 4, 5, and 7).
-    internal class StudentRoster
+    internal class Books
     {
-        private List<Student> students = new List<Student>();
+        private List<Book> books = new List<Book>();
 
         // TODO (Part 1): Seed at least 3 records for your own scenario.
         public void LoadSeedData()
         {
-            students.Add(new Student("Ava Martinez", 52));
-            students.Add(new Student("Ben Carter", 118));
-            students.Add(new Student("Chloe Nguyen", 12));
+            books.Add(new Book("Naruto", "Kishimoto Masashi", "Manga", "978-1569319000", "Paperback", 192, false));
+            books.Add(new Book("One Piece", "Eiichiro Oda", "Manga", "978-1-56931-901-7", "Paperback", 281, false));
+            books.Add(new Book("Bleach", "Tite Kubo", "Manga", "978-1591164418", "Hardcover", 328, false));
         }
 
-        public void Add(Student student)
+        public void Add(Book book)
         {
-            students.Add(student);
+            books.Add(book);
         }
 
         public void ListAll()
         {
-            if (students.Count == 0)
+            if (books.Count == 0)
             {
-                Console.WriteLine("The roster is empty.");
+                Console.WriteLine("The book collection is empty.");
                 return;
             }
 
-            for (int i = 0; i < students.Count; i++)
+            for (int i = 0; i < books.Count; i++)
             {
-                Console.WriteLine((i + 1) + ". " + students[i]);
+                
+                Console.WriteLine((i + 1) + ". " + books[i]);
             }
         }
 
@@ -40,11 +72,11 @@ namespace IT118Project
         {
             int found = 0;
 
-            foreach (Student s in students)
+            foreach (Book checkedBook in books)
             {
-                if (s.Name.ToLower().Contains(text.ToLower()))
+                if (checkedBook.Title.ToLower().Contains(text.ToLower()))
                 {
-                    Console.WriteLine(s);
+                    Console.WriteLine(checkedBook);
                     found++;
                 }
             }

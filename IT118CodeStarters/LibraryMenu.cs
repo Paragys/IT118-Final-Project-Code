@@ -11,7 +11,7 @@ namespace IT118Project
         {
             // TODO (Part 1): Rename StudentRoster to your own manager class
             // (for example Library, FoodTruck, or Shelter).
-            StudentRoster roster = new StudentRoster();
+            Books roster = new Books();
             roster.LoadSeedData();
 
             bool running = true;
@@ -26,15 +26,15 @@ namespace IT118Project
                         roster.ListAll();
                         break;
                     case 2:
-                        AddStudent(roster);
+                        AddBook(roster);
                         break;
                     case 3:
-                        SearchStudents(roster);
+                        SearchBooks(roster);
                         break;
                     case 4:
                         // TODO (Part 1): Add a fourth action for your scenario
                         // (for example check out an item, or record an adoption).
-                        Console.WriteLine("Not built yet.");
+                        Console.WriteLine("Creating Checking in Process.");
                         break;
                     case 0:
                         running = false;
@@ -44,31 +44,39 @@ namespace IT118Project
                 Console.WriteLine();
             }
 
-            Console.WriteLine("Goodbye.");
+            Console.WriteLine("Signing out.");
         }
 
         static void ShowMenu()
         {
-            Console.WriteLine("=== Student Roster (EXAMPLE) ===");
-            Console.WriteLine("1. List all");
-            Console.WriteLine("2. Add");
-            Console.WriteLine("3. Search by name");
-            Console.WriteLine("4. (your action here)");
+            Console.WriteLine("=== Library ===");
+            Console.WriteLine("1. Show available books");
+            Console.WriteLine("2. Add book");
+            Console.WriteLine("3. Search by title");
+            Console.WriteLine("4. Check in / check out book");
             Console.WriteLine("0. Exit");
         }
 
-        static void AddStudent(StudentRoster roster)
+        static void AddBook(Books roster)
         {
-            string name = InputHelper.ReadText("Name: ");
-            int credits = InputHelper.ReadInt("Credits (0 to 200): ", 0, 200);
-            roster.Add(new Student(name, credits));
-            Console.WriteLine("Added " + name + ".");
+            string title = InputHelper.ReadText("Title: ");
+            string author = InputHelper.ReadText("Author: ");
+            string genre = InputHelper.ReadText("Genre: ");
+            string isbn = InputHelper.ReadText("ISBN: ");
+            string format = InputHelper.ReadText("Format: ");
+            int pagecount = InputHelper.ReadInt("Page Count: ", 0, int.MaxValue);
+            roster.Add(new Book(title, author, genre, isbn, format, pagecount, false));
+            Console.WriteLine("Added " + title + ".");
         }
 
-        static void SearchStudents(StudentRoster roster)
+        static void SearchBooks(Books roster)
         {
             string text = InputHelper.ReadText("Search for: ");
             roster.PrintMatches(text);
+            
         }
+
+        
+        
     }
 }
