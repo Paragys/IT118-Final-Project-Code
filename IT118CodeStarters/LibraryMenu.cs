@@ -18,7 +18,7 @@ namespace IT118Project
             while (running)
             {
                 ShowMenu();
-                int choice = InputHelper.ReadInt("Choose an option: ", 0, 4);
+                int choice = InputHelper.ReadInt("Choose an option: ", 0, 6);
 
                 switch (choice)
                 {
@@ -32,9 +32,13 @@ namespace IT118Project
                         SearchBooks(roster);
                         break;
                     case 4:
-                        // TODO (Part 1): Add a fourth action for your scenario
-                        // (for example check out an item, or record an adoption).
-                        Console.WriteLine("Creating Checking in Process.");
+                        CheckInOutBook(roster);
+                        break;
+                    case 5:
+                        roster.MarkAllLent();
+                        break;
+                    case 6:
+                        roster.MarkAllReturned();
                         break;
                     case 0:
                         running = false;
@@ -54,6 +58,8 @@ namespace IT118Project
             Console.WriteLine("2. Add book");
             Console.WriteLine("3. Search by title");
             Console.WriteLine("4. Check in / check out book");
+            Console.WriteLine("5. Mark all books as lent");
+            Console.WriteLine("6. Mark all books as returned");
             Console.WriteLine("0. Exit");
         }
 
@@ -73,10 +79,13 @@ namespace IT118Project
         {
             string text = InputHelper.ReadText("Search for: ");
             roster.PrintMatches(text);
-            
         }
 
-        
+        static void CheckInOutBook(Books roster)
+        {
+            string title = InputHelper.ReadText("Enter the book title to check in/out: ");
+            roster.ToggleCheckOut(title);
+        }
         
     }
 }

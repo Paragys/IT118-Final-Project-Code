@@ -27,6 +27,16 @@ namespace IT118Project
             IsCheckedOut = isCheckedOut;
         }
 
+  public void MarkLent()
+{
+    IsCheckedOut = true;
+}
+
+    public void MarkReturned()
+    {
+        IsCheckedOut = false;
+    }
+
         public override string ToString()
         {
             return Title + " by " + Author + " (" + Genre + ")" + " ISBN: " + ISBN + " Format: "
@@ -86,5 +96,49 @@ namespace IT118Project
                 Console.WriteLine("No matches for \"" + text + "\".");
             }
         }
+
+      
+
+        public void MarkAllLent()
+        {
+            foreach (Book b in books)
+            {
+                b.MarkLent();
+            }
+            Console.WriteLine("All books have been marked as lent.");
+        }
+
+        public void MarkAllReturned()
+        {
+            foreach (Book b in books)
+            {
+                b.MarkReturned();
+            }
+            Console.WriteLine("All books have been marked as returned.");
+        }
+
+        public void ToggleCheckOut(string title)
+        {
+            foreach (Book b in books)
+            {
+                if (b.Title.ToLower() == title.ToLower())
+                {
+                    if (b.IsCheckedOut)
+                    {
+                        b.MarkReturned();
+                        Console.WriteLine($"\"{b.Title}\" has been checked in (Available).");
+                    }
+                    else
+                    {
+                        b.MarkLent();
+                        Console.WriteLine($"\"{b.Title}\" has been checked out (Lent).");
+                    }
+                    return;
+                }
+            }
+
+            Console.WriteLine($"No book found with the title \"{title}\".");
+        }
+
     }
 }
