@@ -19,7 +19,7 @@ namespace IT118Project
             while (running)
             {
                 ShowMenu();
-                int choice = InputHelper.ReadInt("Choose an option: ", 0, 6);
+                int choice = InputHelper.ReadInt("Choose an option: ", 0, 7);
 
                 switch (choice)
                 {
@@ -41,6 +41,18 @@ namespace IT118Project
                     case 6:
                         roster.MarkAllReturned();
                         break;
+                    case 7:
+                        Console.WriteLine("Remove a book by ID.");
+                        int id = InputHelper.ReadInt("Enter the ID of the book to remove: ", 0, int.MaxValue);
+                        if (roster.RemoveById(id))
+                        {
+                            Console.WriteLine("Book removed successfully.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("No book found with that ID.");
+                        }
+                        break;
                     case 0:
                         running = false;
                         break;
@@ -61,6 +73,7 @@ namespace IT118Project
             Console.WriteLine("4. Check in / check out book");
             Console.WriteLine("5. Mark all books as lent");
             Console.WriteLine("6. Mark all books as returned");
+            Console.WriteLine("7. Remove book by ID");
             Console.WriteLine("0. Exit");
         }
 
@@ -70,12 +83,42 @@ namespace IT118Project
             string author = InputHelper.ReadText("Author: ");
             string genre = InputHelper.ReadText("Genre: ");
             string isbn = InputHelper.ReadText("ISBN: ");
-            string format = InputHelper.ReadText("Format: ");
-            int pagecount = InputHelper.ReadInt("Page Count: ", 0, int.MaxValue);
-            roster.Add(new Book(title, author, genre, isbn, format, pagecount, false));
-            Console.WriteLine("Added " + title + ".");
-        }
+            Console.WriteLine("Format: 1. Hardcover  2. Paperback  3. Ebook  4. Other");
+             int formatChoice = InputHelper.ReadInt("Pick a format: ", 1, 4);
 
+            string format;
+            
+             switch (formatChoice)
+            {
+              case 1:
+              format = "Hardcover";
+              break;
+              case 2:
+              format = "Paperback";
+             break;
+            case 3:
+            format = "Ebook";
+            break;
+            default:
+            format = "Other";
+            break;
+    }
+            int pagecount = InputHelper.ReadInt("Page Count: ", 0, int.MaxValue);
+            
+            int id = roster.GetNextId();
+            try
+            {
+              roster.Add(new Book(title, author, genre, isbn, format, pagecount, false, id));
+              Console.WriteLine("Added " + title + " with ID " + id + ".");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine("Could not add book: " + ex.Message);
+            }
+    }
+        
+    
+       
         static void SearchBooks(Books roster)
         {
             string text = InputHelper.ReadText("Search for: ");

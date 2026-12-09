@@ -1,0 +1,5 @@
+C:\Users\km712\OneDrive\Documents\GitHub\IT118-Final-Project-Code\IT118FinalProject\obj\Debug\net10.0\IT118FinalProject.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\km712\OneDrive\Documents\GitHub\IT118-Final-Project-Code\IT118FinalProject\obj\Debug\net10.0\IT118FinalProject.AssemblyInfoInputs.cache
+C:\Users\km712\OneDrive\Documents\GitHub\IT118-Final-Project-Code\IT118FinalProject\obj\Debug\net10.0\IT118FinalProject.AssemblyInfo.cs
+C:\Users\km712\OneDrive\Documents\GitHub\IT118-Final-Project-Code\IT118FinalProject\obj\Debug\net10.0\IT118FinalProject.csproj.CoreCompileInputs.cache
+C:\Users\km712\OneDrive\Documents\GitHub\IT118-Final-Project-Code\IT118FinalProject\obj\Debug\net10.0\IT118FinalProject.sourcelink.json
