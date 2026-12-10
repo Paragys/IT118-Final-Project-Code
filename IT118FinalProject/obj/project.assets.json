@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Brenden\\.nuget\\packages\\": {}
+    "C:\\Users\\km712\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
+      "projectUniqueName": "C:\\Users\\km712\\OneDrive\\Documents\\GitHub\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
       "projectName": "IT118FinalProject",
-      "projectPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
-      "packagesPath": "C:\\Users\\Brenden\\.nuget\\packages\\",
-      "outputPath": "C:\\Dev\\IT118-Final-Project-Code\\IT118FinalProject\\obj\\",
+      "projectPath": "C:\\Users\\km712\\OneDrive\\Documents\\GitHub\\IT118-Final-Project-Code\\IT118FinalProject\\IT118FinalProject.csproj",
+      "packagesPath": "C:\\Users\\km712\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\km712\\OneDrive\\Documents\\GitHub\\IT118-Final-Project-Code\\IT118FinalProject\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Brenden\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\km712\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
