@@ -14,7 +14,7 @@ namespace IT118Project
         public int Pagecount { get; private set; }
         public bool IsCheckedOut { get; private set; }
 
-        // Validated at creation time; accepts only three values (Paperback, Hardcover, Online)
+        // Validated at creation time; accepts only three values (Paperback, Hardcover, Ebook)
 
         private string format;
         public string Format
@@ -62,7 +62,7 @@ namespace IT118Project
                     return 14;
                 case "Hardcover":
                     return 21;
-                case "Online":
+                case "Ebook":
                     return 7;
                 default:
                     return 7;
