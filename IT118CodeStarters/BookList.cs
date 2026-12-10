@@ -22,7 +22,7 @@ namespace IT118Project
          get { return format; }
          private set
          {
-            if (value != "Hardcover" && value != "Paperback" && value != "Ebook" && value != "Other")
+            if (value != "Hardcover" && value != "Paperback" && value != "Ebook")
          {
             throw new ArgumentException(value + " is not a valid format. Must be Hardcover, Paperback, or Ebook.");
         }
@@ -108,6 +108,18 @@ namespace IT118Project
             }
             return nextId;
         
+        }
+
+        public Book? FindById(int id)
+        {
+            foreach (Book b in books)
+            {
+                if (b.Id == id)
+                {
+                    return b;
+                }
+            }
+            return null;
         }
         
 

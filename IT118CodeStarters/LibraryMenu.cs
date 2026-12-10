@@ -19,7 +19,7 @@ namespace IT118Project
             while (running)
             {
                 ShowMenu();
-                int choice = InputHelper.ReadInt("Choose an option: ", 0, 7);
+                int choice = InputHelper.ReadInt("Choose an option: ", 0, 9);
 
                 switch (choice)
                 {
@@ -53,6 +53,12 @@ namespace IT118Project
                             Console.WriteLine("No book found with that ID.");
                         }
                         break;
+                    case 8:
+                        roster.ListLoanPeriods();
+                        break;
+                    case 9:
+                        FindBookById(roster);
+                        break;
                     case 0:
                         running = false;
                         break;
@@ -74,6 +80,8 @@ namespace IT118Project
             Console.WriteLine("5. Mark all books as lent");
             Console.WriteLine("6. Mark all books as returned");
             Console.WriteLine("7. Remove book by ID");
+            Console.WriteLine("8. Show loan periods");
+            Console.WriteLine("9. Search by ID");
             Console.WriteLine("0. Exit");
         }
 
@@ -129,6 +137,23 @@ namespace IT118Project
         {
             string title = InputHelper.ReadText("Enter the book title to check in/out: ");
             roster.ToggleCheckOut(title);
+        
+    }
+
+    static void FindBookById(Books roster)
+        {
+            int id = InputHelper.ReadInt("Enter book ID: ", 1, int.MaxValue);
+            Book? found = roster.FindById(id);
+
+            if (found == null)
+            {
+                Console.WriteLine("No book found with ID " + id + ".");
+            }
+            else
+            {
+                Console.WriteLine(found);
+                Console.WriteLine("Loan period: " + found.DaysLent() + " days");
+            }
         }
         
     }
