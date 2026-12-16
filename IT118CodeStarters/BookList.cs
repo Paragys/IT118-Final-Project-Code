@@ -1,6 +1,7 @@
 //Brenden and Kevin
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace IT118Project
 {
@@ -269,7 +270,26 @@ namespace IT118Project
     return false;           // no book with that ID
 }
     
+    public void SaveToFile(string filepath)
+        {
+            List<string> lines = new List<string>();
+            foreach (Book b in books)
+            {
+                lines.Add($"{b.Title},{b.Author},{b.Genre},{b.ISBN},{b.Format},{b.Pagecount},{b.IsCheckedOut},{b.Id}");
+            }
+            File.WriteAllLines(filePath, lines);      
+        }
 
-
+    public void LoadFromFile(string filepath)
+        {
+            List<Book> loaded = new List<Book>();
+            foreach (string line in File.ReadAllLines(filePath))
+            {
+                string[] parts = line.Split(',');
+                loaded.Add(new Book(parts[0], parts[1], parts[2], parts[3], parts[4], int.Parse(parts[5]), bool.Parse(parts[6]), int.Parse(parts[7])));
+            }
+            books = loaded;
+            Console.WriteLine($"Loaded books.Count book(s) from {filePath}.");
+        }
     }
 }

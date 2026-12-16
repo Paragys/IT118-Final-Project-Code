@@ -19,7 +19,7 @@ namespace IT118Project
             while (running)
             {
                 ShowMenu();
-                int choice = InputHelper.ReadInt("Choose an option: ", 0, 9);
+                int choice = InputHelper.ReadInt("Choose an option: ", 0, 11);
 
                 switch (choice)
                 {
@@ -59,6 +59,12 @@ namespace IT118Project
                     case 9:
                         FindBookById(roster);
                         break;
+                    case 10:
+                        roster.SaveToFile("books.csv");
+                        break;
+                    case 11:
+                        roster.LoadFromFile("books.csv");
+                        break;
                     case 0:
                         running = false;
                         break;
@@ -82,6 +88,8 @@ namespace IT118Project
             Console.WriteLine("7. Remove book by ID");
             Console.WriteLine("8. Show loan periods");
             Console.WriteLine("9. Search by ID");
+            Console.WriteLine("10. Save library to file");
+            Console.WriteLine("11. Load library from file");
             Console.WriteLine("0. Exit");
         }
 
@@ -155,6 +163,7 @@ namespace IT118Project
                 Console.WriteLine("Loan period: " + found.DaysLent() + " days");
             }
         }
+
         
     }
 }
