@@ -62,7 +62,7 @@ namespace IT118Project
 
         // Loan period depends on book format
         public int DaysLent()
-        {
+        { try {
             switch (Format)
             {
                 case "Paperback":
@@ -77,16 +77,26 @@ namespace IT118Project
                 default:
                     return 7;
             }
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error calculating loan period: " + ex.Message);
+            return 0; // Return 0 days to indicate an error
+        }
         }
 
         public override string ToString()
-        {
+        { try {
             return "ID " + Id + ": " + Title + " by " + Author +
                    " (" + Genre + ")" +
                    " ISBN: " + ISBN +
                    " Format: " + Format +
                    " Page Count: " + Pagecount +
                    " Checked Out: " + IsCheckedOut;
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error converting book to string: " + ex.Message);
+            return "Error displaying book information.";
+        }
         }
     }
 
@@ -98,7 +108,7 @@ namespace IT118Project
         private string filepath = "Read.csv";
 
         public void LoadSeedData()
-{
+{ try {
     // Check whether the CSV file contains anything 
 
     if (File.Exists(filepath))
@@ -119,7 +129,8 @@ namespace IT118Project
 
     // Save the seed data to CSV
     SaveToFile(filepath);}
-}
+} catch (Exception ex)
+{ Console.WriteLine("Error loading seed data: " + ex.Message); } }
 
         // Add a book and save the file
         public void Add(Book book)
@@ -130,7 +141,7 @@ namespace IT118Project
 
         // Generate the next available ID auto increamted
         public int GetNextId()
-        {
+        { try {
             int nextId = 1;
 
             foreach (Book b in books)
@@ -147,11 +158,16 @@ namespace IT118Project
             }
 
             return nextId;
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error generating next ID: " + ex.Message);
+            return -1; // Return an invalid ID to indicate failure
+        }
         }
 
         // Find book using ID
         public Book FindById(int id)
-        {
+        { try {
             foreach (Book b in books)
             {
                 if (b.Id == id)
@@ -161,11 +177,16 @@ namespace IT118Project
             }
 
             return null;
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error finding book by ID: " + ex.Message);
+            return null;
+        }
         }
 
         // Display all books
         public void ListAll()
-        {
+        { try {
             if (books.Count == 0)
             {
                 Console.WriteLine("The book collection is empty.");
@@ -176,11 +197,15 @@ namespace IT118Project
             {
                 Console.WriteLine(b);
             }
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error displaying books: " + ex.Message);
+        }
         }
 
         // Search books by title
         public void PrintMatches(string text)
-        {
+        { try {
             int found = 0;
 
             foreach (Book checkedBook in books)
@@ -197,11 +222,15 @@ namespace IT118Project
             {
                 Console.WriteLine("No matches for \"" + text + "\".");
             }
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error searching for matches: " + ex.Message);
+        }
         }
 
         // Display loan periods
         public void ListLoanPeriods()
-        {
+        { try {
             if (books.Count == 0)
             {
                 Console.WriteLine("The book collection is empty.");
@@ -214,6 +243,10 @@ namespace IT118Project
                     b.Title + " (" + b.Format + "): " +
                     b.DaysLent() + " day loan");
             }
+        } catch (Exception ex)
+        {
+            Console.WriteLine("Error displaying loan periods: " + ex.Message);
+        }
         }
 
         // Mark every book as lent/true
@@ -349,6 +382,7 @@ namespace IT118Project
         // Remove a book using its ID
         public bool RemoveById(int id)
         {
+            try {
             Book book = FindById(id);
 
             if (book != null)
@@ -363,10 +397,17 @@ namespace IT118Project
 
             return false;
         }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error saving to file: " + ex.Message);
+                return false;
+            }
+        } 
+
 
         // Save all books to CSV
         public void SaveToFile(string filepath)
-        {
+        { try {
             List<string> lines = new List<string>();
 
             foreach (Book b in books)
@@ -381,10 +422,15 @@ namespace IT118Project
             Console.WriteLine(
                 "Book collection saved to " + filepath);
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error saving to file: " + ex.Message);
+        }
+        }
 
         // Load books from CSV
         public void LoadFromFile(string filepath)
-        {
+        { try {
             if (!File.Exists(filepath))
             {
                 Console.WriteLine(
@@ -429,5 +475,11 @@ namespace IT118Project
             Console.WriteLine(
                 $"Loaded {books.Count} book(s) from \"{filepath}\".");
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error loading from file: " + ex.Message);
+        }
     }
+}
+
 }
