@@ -99,8 +99,8 @@ namespace IT118Project
             string author = InputHelper.ReadText("Author: ");
             string genre = InputHelper.ReadText("Genre: ");
             string isbn = InputHelper.ReadText("ISBN: ");
-            Console.WriteLine("Format: 1. Hardcover  2. Paperback  3. Ebook  4. Other");
-             int formatChoice = InputHelper.ReadInt("Pick a format: ", 1, 4);
+            Console.WriteLine("Format: 1. Hardcover  2. Paperback  3. Ebook");
+             int formatChoice = InputHelper.ReadInt("Pick a format: ", 1, 3);
 
             string format;
             
@@ -151,7 +151,7 @@ namespace IT118Project
     static void FindBookById(Books roster)
         {
             int id = InputHelper.ReadInt("Enter book ID: ", 1, int.MaxValue);
-            Book? found = roster.FindById(id);
+            Book found = roster.FindById(id);
 
             if (found == null)
             {

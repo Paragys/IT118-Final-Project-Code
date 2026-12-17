@@ -14,4 +14,4 @@ How to run and features:
     8. Show loan periods lists the books, their formats, and how long they can be loaned for
     9. Search by ID allows you to type in a book ID and see if there is a match. If so, the books information is displayed
     0. Exit ends the menu loop and the program
-    
+3. able to write, edit and delete from a file 

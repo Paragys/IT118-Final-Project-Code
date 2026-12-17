@@ -1,4 +1,5 @@
-//Brenden and Kevin
+
+// Brenden and Kevin
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,7 +8,7 @@ namespace IT118Project
 {
     internal class Book
     {
-        public int Id { get; private set; }   // ID of the book, unique for each book in the collection- autoincremented Easier for lookup the right one
+        public int Id { get; private set; }
         public string Title { get; private set; }
         public string Author { get; private set; }
         public string Genre { get; private set; }
@@ -15,31 +16,36 @@ namespace IT118Project
         public int Pagecount { get; private set; }
         public bool IsCheckedOut { get; private set; }
 
-        // Validated at creation time; accepts only three values (Paperback, Hardcover, Ebook)
-
+        // Validates book format
         private string format;
+
         public string Format
         {
-         get { return format; }
-         private set
-         {
-            if (value != "Hardcover" && value != "Paperback" && value != "Ebook")
-         {
-            throw new ArgumentException(value + " is not a valid format. Must be Hardcover, Paperback, or Ebook.");
-        }
-             format = value;
-         }
-            }
+            get { return format; }
+            private set
+            {
+                if (value != "Hardcover" &&
+                    value != "Paperback" &&
+                    value != "Ebook")
+                {
+                    throw new ArgumentException(
+                        value + " is not a valid format. Must be Hardcover, Paperback, or Ebook.");
+                }
 
-        public Book(string title, string author, string genre, string isbn, string format,
-                    int pagecount, bool isCheckedOut, int id)
+                format = value;
+            }
+        }
+
+        public Book(string title, string author, string genre,
+                    string isbn, string format, int pagecount,
+                    bool isCheckedOut, int id)
         {
-            Id = id;               
+            Id = id;
             Title = title;
             Author = author;
             Genre = genre;
             ISBN = isbn;
-            Format = format;       
+            Format = format;
             Pagecount = pagecount;
             IsCheckedOut = isCheckedOut;
         }
@@ -54,17 +60,20 @@ namespace IT118Project
             IsCheckedOut = false;
         }
 
-        // Result depends on format (switch)
+        // Loan period depends on book format
         public int DaysLent()
         {
             switch (Format)
             {
                 case "Paperback":
                     return 14;
+
                 case "Hardcover":
                     return 21;
+
                 case "Ebook":
                     return 7;
+
                 default:
                     return 7;
             }
@@ -72,8 +81,12 @@ namespace IT118Project
 
         public override string ToString()
         {
-            return "ID " + Id + ": " + Title + " by " + Author + " (" + Genre + ")" + " ISBN: " + ISBN
-                + " Format: " + Format + " Page Count: " + Pagecount + " Checked Out: " + IsCheckedOut;
+            return "ID " + Id + ": " + Title + " by " + Author +
+                   " (" + Genre + ")" +
+                   " ISBN: " + ISBN +
+                   " Format: " + Format +
+                   " Page Count: " + Pagecount +
+                   " Checked Out: " + IsCheckedOut;
         }
     }
 
@@ -81,21 +94,45 @@ namespace IT118Project
     {
         private List<Book> books = new List<Book>();
 
-        public void LoadSeedData()
-        {
-            books.Add(new Book("Naruto", "Kishimoto Masashi", "Manga", "978-1569319000", "Paperback", 192, false, 1));
-            books.Add(new Book("One Piece", "Eiichiro Oda", "Manga", "978-1-56931-901-7", "Paperback", 281, false, 2));
-            books.Add(new Book("Bleach", "Tite Kubo", "Manga", "978-1591164418", "Hardcover", 328, false, 3));
-        }
+        // File used to save and load books
+        private string filepath = "Read.csv";
 
+        public void LoadSeedData()
+{
+    // Check whether the CSV file contains anything 
+
+    if (File.Exists(filepath))
+    {
+        LoadFromFile(filepath);
+        return;
+    }
+    else {
+    // If the file doesn't exist, create the original seed data
+    books.Add(new Book("Naruto", "Kishimoto Masashi",
+        "Manga", "978-1569319000", "Paperback", 192, false, 1));
+
+    books.Add(new Book("One Piece", "Eiichiro Oda",
+        "Manga", "978-1-56931-901-7", "Paperback", 281, false, 2));
+
+    books.Add(new Book("Bleach", "Tite Kubo",
+        "Manga", "978-1591164418", "Hardcover", 328, false, 3));
+
+    // Save the seed data to CSV
+    SaveToFile(filepath);}
+}
+
+        // Add a book and save the file
         public void Add(Book book)
         {
             books.Add(book);
+            SaveToFile(filepath);
         }
 
+        // Generate the next available ID auto increamted
         public int GetNextId()
         {
             int nextId = 1;
+
             foreach (Book b in books)
             {
                 if (b.Id >= nextId)
@@ -103,15 +140,17 @@ namespace IT118Project
                     nextId = b.Id + 1;
                 }
             }
+
             if (nextId == int.MaxValue)
             {
                 throw new InvalidOperationException("No more IDs available.");
             }
+
             return nextId;
-        
         }
 
-        public Book? FindById(int id)
+        // Find book using ID
+        public Book FindById(int id)
         {
             foreach (Book b in books)
             {
@@ -120,10 +159,11 @@ namespace IT118Project
                     return b;
                 }
             }
+
             return null;
         }
-        
 
+        // Display all books
         public void ListAll()
         {
             if (books.Count == 0)
@@ -134,17 +174,19 @@ namespace IT118Project
 
             foreach (Book b in books)
             {
-                Console.WriteLine(b);   // ToString now includes the ID
+                Console.WriteLine(b);
             }
         }
 
+        // Search books by title
         public void PrintMatches(string text)
         {
             int found = 0;
 
             foreach (Book checkedBook in books)
             {
-                if (checkedBook.Title.ToLower().Contains(text.ToLower()))
+                if (checkedBook.Title.Contains(
+                    text, StringComparison.OrdinalIgnoreCase))
                 {
                     Console.WriteLine(checkedBook);
                     found++;
@@ -157,7 +199,7 @@ namespace IT118Project
             }
         }
 
-        // Loops the whole list and calls the format-dependent method
+        // Display loan periods
         public void ListLoanPeriods()
         {
             if (books.Count == 0)
@@ -168,128 +210,224 @@ namespace IT118Project
 
             foreach (Book b in books)
             {
-                Console.WriteLine(b.Title + " (" + b.Format + "): " + b.DaysLent() + " day loan");
+                Console.WriteLine(
+                    b.Title + " (" + b.Format + "): " +
+                    b.DaysLent() + " day loan");
             }
         }
 
+        // Mark every book as lent/true
         public void MarkAllLent()
         {
-            foreach (Book b in books)
+
+            try
+            {
+                 foreach (Book b in books)
             {
                 b.MarkLent();
             }
+
+            SaveToFile(filepath);
+
             Console.WriteLine("All books have been marked as lent.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error saving to file: " + ex.Message);
+            }
         }
 
+        // Mark every book as returned/false
         public void MarkAllReturned()
         {
+            try
+            {
+                foreach (Book b in books)
+                {
+                    b.MarkReturned();
+                }
+
+            SaveToFile(filepath);
+
+            Console.WriteLine("All books have been marked as returned.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error saving to file: " + ex.Message);
+            }
+        }
+        // Check out or return a book by title
+        public void ToggleCheckOut(string title)
+        { 
+            try {
+                List<Book> matches = new List<Book>();
+
             foreach (Book b in books)
             {
-                b.MarkReturned();
-            }
-            Console.WriteLine("All books have been marked as returned.");
-        }
-
-        public void ToggleCheckOut(string title)
-{
-    // Collect every book with this title
-    List<Book> matches = new List<Book>();
-    foreach (Book b in books)
-    {
-        if (b.Title.ToLower() == title.ToLower())
-        {
-            matches.Add(b);
-        }
-    }
-
-    if (matches.Count == 0)
-    {
-        Console.WriteLine($"No book found with the title \"{title}\".");
-        return;
-    }
-
-    Book selected = matches[0];
-
-    // Duplicates: ask for the ID
-    if (matches.Count > 1)
-    {
-        Console.WriteLine($"There are {matches.Count} books titled \"{title}\":");
-        foreach (Book m in matches)
-        {
-            Console.WriteLine(m);
-        }
-
-        selected = null;
-        while (selected == null)
-        {
-            int id = InputHelper.ReadInt("Enter the ID of the book: ", 0, int.MaxValue);
-
-            foreach (Book m in matches)
-            {
-                if (m.Id == id)
+                if (b.Title.Equals(
+                    title, StringComparison.OrdinalIgnoreCase))
                 {
-                    selected = m;
+                    matches.Add(b);
                 }
             }
 
-            if (selected == null)
+            if (matches.Count == 0)
             {
-                Console.WriteLine("Invalid ID. Valid IDs for \"" + title + "\":");
+                Console.WriteLine(
+                    $"No book found with the title \"{title}\".");
+                return;
+            }
+
+            Book selected = matches[0];
+            
+            // If duplicate titles exist, ask for the ID
+            if (matches.Count > 1)
+            {
+                Console.WriteLine(
+                    $"There are {matches.Count} books titled \"{title}\":");
+
                 foreach (Book m in matches)
                 {
-                    Console.WriteLine(m);   // ToString shows the ID and book info
+                    Console.WriteLine(m);
+                }
+
+                selected = null;
+
+                while (selected == null)
+                {
+                    int id = InputHelper.ReadInt(
+                        "Enter the ID of the book: ", 0, int.MaxValue);
+
+                    foreach (Book m in matches)
+                    {
+                        if (m.Id == id)
+                        {
+                            selected = m;
+                            break;
+                        }
+                    }
+
+                    if (selected == null)
+                    {
+                        Console.WriteLine("Invalid ID. Valid IDs for \"" +
+                                          title + "\":");
+
+                        foreach (Book m in matches)
+                        {
+                            Console.WriteLine(m);
+                        }
+                    }
                 }
             }
+
+            // Toggle the selected book
+            if (selected.IsCheckedOut)
+            {
+                selected.MarkReturned();
+
+                Console.WriteLine(
+                    $"\"{selected.Title}\" (ID {selected.Id}) " +
+                    "has been checked in (Available).");
+            }
+            else
+            {
+                selected.MarkLent();
+
+                Console.WriteLine(
+                    $"\"{selected.Title}\" (ID {selected.Id}) " +
+                    "has been checked out (Lent).");
+            }
+
+            // Automatically update CSV
+            SaveToFile(filepath);}
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error saving to file: " + ex.Message);
+            }
         }
-    }
 
-    // Toggle the chosen book
-    if (selected.IsCheckedOut)
-    {
-        selected.MarkReturned();
-        Console.WriteLine($"\"{selected.Title}\" (ID {selected.Id}) has been checked in (Available).");
-    }
-    else
-    {
-        selected.MarkLent();
-        Console.WriteLine($"\"{selected.Title}\" (ID {selected.Id}) has been checked out (Lent).");
-    }
-}
-
-    
-    public bool RemoveById(int id)
-{
-    foreach (Book b in books)
-    {
-        if (b.Id == id)
+        // Remove a book using its ID
+        public bool RemoveById(int id)
         {
-            books.Remove(b);
-            return true;    // removed
+            Book book = FindById(id);
+
+            if (book != null)
+            {
+                books.Remove(book);
+
+                // Update CSV after deleting the book
+                SaveToFile(filepath);
+
+                return true;
+            }
+
+            return false;
         }
-    }
-    return false;           // no book with that ID
-}
-    
-    public void SaveToFile(string filepath)
+
+        // Save all books to CSV
+        public void SaveToFile(string filepath)
         {
             List<string> lines = new List<string>();
+
             foreach (Book b in books)
             {
-                lines.Add($"{b.Title},{b.Author},{b.Genre},{b.ISBN},{b.Format},{b.Pagecount},{b.IsCheckedOut},{b.Id}");
+                lines.Add(
+                    $"{b.Title},{b.Author},{b.Genre},{b.ISBN}," +
+                    $"{b.Format},{b.Pagecount},{b.IsCheckedOut},{b.Id}");
             }
-            File.WriteAllLines(filePath, lines);      
+
+            File.WriteAllLines(filepath, lines);
+
+            Console.WriteLine(
+                "Book collection saved to " + filepath);
         }
 
-    public void LoadFromFile(string filepath)
+        // Load books from CSV
+        public void LoadFromFile(string filepath)
         {
-            List<Book> loaded = new List<Book>();
-            foreach (string line in File.ReadAllLines(filePath))
+            if (!File.Exists(filepath))
             {
-                string[] parts = line.Split(',');
-                loaded.Add(new Book(parts[0], parts[1], parts[2], parts[3], parts[4], int.Parse(parts[5]), bool.Parse(parts[6]), int.Parse(parts[7])));
+                Console.WriteLine(
+                    "File not found. Creating a new book collection.");
+
+                SaveToFile(filepath);
+                return;
             }
+
+            List<Book> loaded = new List<Book>();
+
+            foreach (string line in File.ReadAllLines(filepath))
+            {
+                //isNullorWhitespace == true if the string is null, empty, or consists only of white-space characters.
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
+
+                string[] parts = line.Split(',');
+
+                if (parts.Length != 8)
+                {
+                    Console.WriteLine("Skipping invalid CSV line.");
+                    continue;
+                }
+
+                loaded.Add(new Book(
+                    parts[0],
+                    parts[1],
+                    parts[2],
+                    parts[3],
+                    parts[4],
+                    int.TryParse(parts[5], out int pagecount) ? pagecount : 0,
+                    bool.TryParse(parts[6], out bool isCheckedOut) ? isCheckedOut : false,
+                    int.TryParse(parts[7], out int bookId) ? bookId : books.Count + 1
+                ));
+            }
+
             books = loaded;
-            Console.WriteLine($"Loaded books.Count book(s) from {filePath}.");
+
+            Console.WriteLine(
+                $"Loaded {books.Count} book(s) from \"{filepath}\".");
         }
     }
 }
